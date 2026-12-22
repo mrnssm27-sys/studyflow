@@ -111,4 +111,37 @@ $("importFile").addEventListener("change",async e=>{const f=e.target.files[0];if
 $("clearBtn").addEventListener("click",()=>{if(confirm("すべての学習記録と成績を削除します。よろしいですか？")){data={studies:[],scores:[],diagnostics:[]};save()}});
 load();render();
 window.addEventListener("error",e=>{console.error("StudyFlow error:",e.message);});
+</script>
+<script>
+/* Independent navigation fallback: keeps tab switching usable even if another app script fails. */
+(function () {
+  function activateTab(button) {
+    if (!button || !button.dataset || !button.dataset.tab) return;
+    var targetId = button.dataset.tab;
+    var target = document.getElementById(targetId);
+    if (!target || !target.classList.contains("panel")) return;
+    document.querySelectorAll(".tabs [data-tab]").forEach(function (tab) {
+      var selected = tab === button;
+      tab.classList.toggle("active", selected);
+      tab.setAttribute("aria-selected", selected ? "true" : "false");
+    });
+    document.querySelectorAll("main .panel").forEach(function (panel) {
+      panel.classList.toggle("active", panel === target);
+    });
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", "#" + targetId);
+    }
+  }
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest && event.target.closest(".tabs [data-tab]");
+    if (button) {
+      event.preventDefault();
+      activateTab(button);
+    }
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    var initial = document.querySelector('.tabs [data-tab="' + location.hash.slice(1) + '"]');
+    if (initial) activateTab(initial);
+  });
+})();
 </script></body></html>
