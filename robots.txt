@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mrnssm27-sys.github.io/studyflow/sitemap.xml
