@@ -101,7 +101,7 @@ document.addEventListener("click",e=>{
   const avgText=prompt("クラス平均（空欄可）",x.average??"");if(avgText===null)return;
   const average=avgText.trim()===""?null:Number(avgText);if(average!==null&&(!Number.isFinite(average)||average<0||average>max))return alert("平均点を確認してください。");
   const date=prompt("実施日（YYYY-MM-DD）",x.date);if(date===null)return;
-  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date))return alert("日付をYYYY-MM-DD形式で入力してください。");
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return alert("日付をYYYY-MM-DD形式で入力してください。");
   x.name=name.trim();x.subject=subject.trim();x.score=score;x.max=max;x.average=average;x.date=date;save();
  }
 });
